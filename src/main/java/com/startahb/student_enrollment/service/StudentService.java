@@ -1,0 +1,50 @@
+package com.startahb.student_enrollment.service;
+
+
+
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+import com.startahb.student_enrollment.entity.Student;
+import com.startahb.student_enrollment.repository.StudentRepository;
+
+@Service
+public class StudentService {
+
+    private final StudentRepository repository;
+
+    public StudentService(StudentRepository repository) {
+        this.repository = repository;
+    }
+
+    public Student saveStudent(Student student) {
+        return repository.save(student);
+    }
+
+    public List<Student> getAllStudents() {
+        return repository.findAll();
+    }
+
+    public Student getStudentById(Long id) {
+        return repository.findById(id).orElse(null);
+    }
+
+    public Student updateStudent(Long id, Student student) {
+        Student existing = repository.findById(id).orElse(null);
+        if (existing != null) {
+            existing.setName(student.getName());
+            existing.setEmail(student.getEmail());
+            existing.setPhone(student.getPhone());
+            existing.setGender(student.getGender());
+            existing.setDob(student.getDob());
+            existing.setCourse(student.getCourse());
+            return repository.save(existing);
+        }
+        return null;
+    }
+
+    public void deleteStudent(Long id) {
+        repository.deleteById(id);
+    }
+}
+
